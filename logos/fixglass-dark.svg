@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 15 210 190" role="img" aria-label="Fix Glass">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="22">
+    <path d="M78 180 L106 40 L212 40" stroke="#FFFFFF"/>
+    <path d="M96 102 L184 102" stroke="#FFFFFF"/>
+    <path d="M212 42 Q240 60 236 102 Q231 152 184 174 L142 174 L149 134 L196 134" stroke="#00B4F0"/>
+  </g>
+</svg>

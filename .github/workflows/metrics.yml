@@ -1,0 +1,46 @@
+name: Metrics
+on:
+  schedule: [{ cron: "0 3 * * *" }]
+  workflow_dispatch:
+  push: { branches: ["main"], paths: [".github/workflows/metrics.yml"] }
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Classic
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/metrics.classic.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: neuvibeast
+          template: classic
+          base: header, activity, community, repositories
+          config_timezone: Africa/Casablanca
+          config_display: large
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_charts: yes
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+          plugin_followup: yes
+          plugin_people: yes
+          plugin_people_types: followers, following
+          plugin_fortune: yes
+
+      - name: Terminal
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/metrics.terminal.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: neuvibeast
+          template: terminal
+          base: header, activity, community, repositories, metadata
+          config_timezone: Africa/Casablanca
